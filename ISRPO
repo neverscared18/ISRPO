@@ -1,0 +1,174 @@
+# Создаем папку для проекта и переходим в нее
+mkdir my-git-project
+cd my-git-project
+
+# Инициализируем git-репозиторий
+git init
+
+# Создаем текстовые файлы
+echo "Первоначальное содержимое файла text1" > text1.txt
+echo "Первоначальное содержимое файла text2" > text2.txt
+echo "Первоначальное содержимое файла text3" > text3.txt
+
+# Добавляем файлы и делаем первый коммит
+git add .
+git commit -m "Initial commit: созданы файлы text1, text2, text3"
+
+# Создаем папку для проекта и переходим в нее
+mkdir my-git-project
+cd my-git-project
+
+# Инициализируем git-репозиторий
+git init
+
+# Создаем текстовые файлы
+echo "Первоначальное содержимое файла text1" > text1.txt
+echo "Первоначальное содержимое файла text2" > text2.txt
+echo "Первоначальное содержимое файла text3" > text3.txt
+
+# Добавляем файлы и делаем первый коммит
+git add .
+git commit -m "Initial commit: созданы файлы text1, text2, text3"
+
+# Создаем ветку dev и переключаемся на нее
+git checkout -b dev
+
+# Вносим изменения в файлы
+echo "Изменение в dev ветке - файл text1" > text1.txt
+echo "Изменение в dev ветке - файл text2" > text2.txt
+echo "Изменение в dev ветке - файл text3" > text3.txt
+
+# Коммитим изменения
+git add .
+git commit -m "Изменения в ветке dev"
+
+# Переключаемся на master и сливаем dev
+git checkout master
+git merge dev
+
+# Удаляем ветку dev
+git branch -d dev
+
+# Создайте репозиторий на GitHub через веб-интерфейс, затем:
+git remote add origin https://github.com/ваш-username/ваш-репозиторий.git
+git push -u origin master
+
+# Создаем ветку hotfix (не переключаемся)
+git branch hotfix
+
+# Вносим изменение в master
+echo "Изменение в master - файл text3" >> text3.txt
+git add text3.txt
+git commit -m "Изменение text3 в master"
+
+# Переключаемся на hotfix
+git checkout hotfix
+
+# Вносим конфликтующее изменение
+echo "Изменение в hotfix - файл text3" >> text3.txt
+git add text3.txt
+git commit -m "Изменение text3 в hotfix"
+
+# Сливаем hotfix в master и разрешаем конфликт
+git checkout master
+git merge hotfix
+
+# Будет конфликт, разрешаем его вручную
+# Отредактируйте text3.txt, оставив нужные изменения, затем:
+git add text3.txt
+git commit -m "Разрешение конфликта слияния hotfix"
+
+# Удаляем ветку hotfix
+git branch -d hotfix
+
+# Создаем branch1 (не переключаемся)
+git branch branch1
+
+# Изменяем text1 в master
+echo "Изменение в master - файл text1" >> text1.txt
+git add text1.txt
+git commit -m "Изменение text1 в master"
+
+# Переключаемся на branch1
+git checkout branch1
+
+# Изменяем text2 в branch1
+echo "Изменение в branch1 - файл text2" >> text2.txt
+git add text2.txt
+git commit -m "Изменение text2 в branch1"
+
+# Создаем branch2 из branch1 (не переключаемся)
+git branch branch2
+
+# Изменяем text2 в branch1
+echo "Еще изменение в branch1 - файл text2" >> text2.txt
+git add text2.txt
+git commit -m "Второе изменение text2 в branch1"
+
+# Переключаемся на branch2
+git checkout branch2
+
+# Изменяем text3 в branch2
+echo "Изменение в branch2 - файл text3" >> text3.txt
+git add text3.txt
+git commit -m "Изменение text3 в branch2"
+
+# Отправляем все ветки
+git push origin --all
+
+# Список всех веток
+git branch -a
+
+# История коммитов в виде ASCII-графа
+git log --oneline --graph --all
+
+# Перебазируем branch2 на master
+git checkout branch2
+git rebase master
+
+# Переключаемся на master и сливаем branch2
+git checkout master
+git merge branch2
+
+# Удаляем branch2
+git branch -d branch2
+
+# Перебазируем branch1 на master
+git checkout branch1
+git rebase master
+
+# Переключаемся на master и сливаем branch1
+git checkout master
+git merge branch1
+
+# Удаляем branch1
+git branch -d branch1
+
+# Переименовываем master в main
+git branch -m master main
+
+# Обновляем удаленный репозиторий
+git push -u origin main
+
+# Удаляем старую ветку master на удаленном репозитории
+git push origin --delete master
+# Отправляем все изменения
+git push origin --all
+
+# Финальная история коммитов
+git log --oneline --graph --all
+
+# Отправляем все изменения
+git push origin --all
+
+# Финальная история коммитов
+git log --oneline --graph --all
+
+# Проверить статус
+git status
+
+# Просмотреть различия
+git diff
+
+# Просмотреть историю конкретного файла
+git log --oneline filename.txt
